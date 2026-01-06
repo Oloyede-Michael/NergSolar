@@ -68,7 +68,7 @@ const ImageSlider = () => {
   return (
     <div className="w-full bg-gray-50 overflow-x-hidden">
       {/* Image Slider Section */}
-      <div className="relative w-full h-[400px] sm:h-[500px] md:h-[600px] bg-gradient-to-br from-cyan-500 via-blue-400 to-white overflow-hidden">
+      <div className="relative w-full h-[500px] sm:h-[550px] md:h-[600px] lg:h-[650px] bg-gradient-to-br from-cyan-500 via-blue-400 to-white overflow-hidden">
         {/* Background Image */}
         {slides[currentSlide].image && (
           <img 

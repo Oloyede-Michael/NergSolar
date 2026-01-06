@@ -112,13 +112,13 @@ export default function NergSolarFooter() {
 
             {/* Social Media Icons */}
             <div className="flex gap-3">
-              <a href="#" className="bg-blue-600 text-white p-2 rounded hover:bg-blue-700 transition-colors">
+              <a href="https://www.facebook.com/profile.php?id=61585570234970" target="_blank" className="bg-blue-600 text-white p-2 rounded hover:bg-blue-700 transition-colors">
                 <Facebook size={18} />
               </a>
-              <a href="#" className="bg-pink-600 text-white p-2 rounded hover:bg-pink-700 transition-colors">
+              <a href="https://www.instagram.com/drivexenergy?igsh=ZzQ0a3RmZ3VuY3lv" target="_blank" className="bg-pink-600 text-white p-2 rounded hover:bg-pink-700 transition-colors">
                 <Instagram size={18} />
               </a>
-              <a href="#" className="bg-red-600 text-white p-2 rounded hover:bg-red-700 transition-colors">
+              <a href="#" target="_blank" className="bg-red-600 text-white p-2 rounded hover:bg-red-700 transition-colors">
                 <Youtube size={18} />
               </a>
               <a href="#" className="bg-gray-900 text-white p-2 rounded hover:bg-black transition-colors">
