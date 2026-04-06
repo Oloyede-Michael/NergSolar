@@ -12,6 +12,17 @@ import {
 export default function NergSolarNavbar() {
   const [openMenu, setOpenMenu] = useState(false);
 
+  // ✅ Centralized nav links
+  const navLinks = [
+    { name: 'Sale', path: '/sale' },
+    { name: 'New Release', path: '/new-release' },
+    { name: 'Products', path: '/products/all' },
+    { name: 'Scenarios', path: '/scenarios' },
+    { name: 'Explore', path: '/explore' },
+    { name: 'Education', path: '/education' },
+    { name: 'Support', path: '/support' },
+  ];
+
   return (
     <div className="w-full max-w-[100vw] overflow-x-hidden">
       {/* TOP BAR */}
@@ -19,7 +30,10 @@ export default function NergSolarNavbar() {
         <div className="text-gray-700 truncate max-w-[60%] sm:max-w-none">
           Drivex Energy 24X7 Agent & Pre-sales Support Mon-Fri 6AM to 5PM +234
           (818) 363 6919
-          <a href="#" className="underline ml-1 hover:text-blue-500 hidden sm:inline">
+          <a
+            href="/contact"
+            className="underline ml-1 hover:text-blue-500 hidden sm:inline"
+          >
             Contact Us
           </a>
         </div>
@@ -95,25 +109,13 @@ export default function NergSolarNavbar() {
 
           {/* Links */}
           <ul className="flex gap-6">
-            {[
-              'Sale',
-              'New Release',
-              'Products',
-              'Scenarios',
-              'Explore',
-              'Education',
-              'Support',
-            ].map((item) => (
-              <li key={item}>
+            {navLinks.map((item) => (
+              <li key={item.name}>
                 <a
-                  href={
-                    item === 'Products'
-                      ? '/products/all'
-                      : `#${item.toLowerCase().replace(' ', '-')}`
-                  }
+                  href={item.path}
                   className="text-gray-800 text-sm font-medium hover:text-cyan-500"
                 >
-                  {item}
+                  {item.name}
                 </a>
               </li>
             ))}
@@ -128,7 +130,7 @@ export default function NergSolarNavbar() {
         </div>
       </nav>
 
-      {/* MOBILE MENU (UNDER NAVBAR) */}
+      {/* MOBILE MENU */}
       <div
         className={`
           md:hidden fixed left-0 right-0 top-[72px] bottom-0 z-40
@@ -142,32 +144,22 @@ export default function NergSolarNavbar() {
       >
         <div className="h-full flex flex-col items-center justify-center px-8">
           <ul className="space-y-6 text-center">
-            {[
-              'Sale',
-              'New Release',
-              'Products',
-              'Scenarios',
-              'Explore',
-              'Education',
-              'Support',
-            ].map((item, i) => (
+            {navLinks.map((item, i) => (
               <li
-                key={item}
+                key={item.name}
                 className={`transition-all duration-300 ${
-                  openMenu ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+                  openMenu
+                    ? 'opacity-100 translate-y-0'
+                    : 'opacity-0 translate-y-5'
                 }`}
                 style={{ transitionDelay: `${i * 60}ms` }}
               >
                 <a
-                  href={
-                    item === 'Products'
-                      ? '/products/all'
-                      : `#${item.toLowerCase().replace(' ', '-')}`
-                  }
+                  href={item.path}
                   className="block text-gray-800 text-2xl font-medium hover:text-cyan-500"
                   onClick={() => setOpenMenu(false)}
                 >
-                  {item}
+                  {item.name}
                 </a>
               </li>
             ))}
