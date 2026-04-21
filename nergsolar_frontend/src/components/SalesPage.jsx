@@ -193,32 +193,40 @@ const SalesPage = () => {
         ></div>
 
         {/* Glowing Sun Effects */}
-        <div className="absolute top-10 right-10 md:top-20 md:right-20 w-32 h-32 md:w-64 md:h-64 bg-yellow-400 rounded-full blur-[40px] opacity-30 z-0"></div>
+        <div className="absolute top-10 right-10 md:top-20 md:right-20 w-32 h-32 md:w-64 md:h-64 bg-yellow-400 rounded-full blur-2xl opacity-30 z-0"></div>
         <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-cyan-500 rounded-full blur-[60px] opacity-20 z-0"></div>
 
         <div className="container mx-auto px-6 py-16 relative z-10">
           <div className="max-w-3xl bg-white/10 backdrop-blur-md border border-white/20 p-8 md:p-12 rounded-3xl shadow-lg">
             {/* Dynamic Timer */}
-            <div className="inline-flex items-center gap-3 px-4 py-2 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full text-gray-900 font-bold mb-8 shadow-md">
+            <div className="inline-flex items-center gap-3 px-4 py-2 bg-linear-to-r from-yellow-400 to-orange-500 rounded-full text-gray-900 font-bold mb-8 shadow-md">
               <Clock size={18} className="animate-pulse" />
               <span>Sale Ends In:</span>
               <div className="flex gap-1 items-center bg-white/20 px-2 py-1 rounded-md backdrop-blur-sm">
-                <span className="w-6 text-center">
-                  {timeLeft.hours.toString().padStart(2, "0")}
-                </span>
-                h :
-                <span className="w-6 text-center">
-                  {timeLeft.minutes.toString().padStart(2, "0")}
-                </span>
-                m :
-                <span className="w-6 text-center">
-                  {timeLeft.seconds.toString().padStart(2, "0")}
-                </span>
-                s
+                <div>
+                  <span className="w-6 text-center">
+                    {timeLeft.hours.toString().padStart(2, "0")}
+                  </span>
+                  h
+                </div>{" "}
+                :
+                <div>
+                  <span className="w-6 text-center">
+                    {timeLeft.minutes.toString().padStart(2, "0")}
+                  </span>
+                  m
+                </div>{" "}
+                :
+                <div>
+                  <span className="w-6 text-center">
+                    {timeLeft.seconds.toString().padStart(2, "0")}
+                  </span>
+                  s
+                </div>
               </div>
             </div>
 
-            <h1 className="text-5xl md:text-7xl font-extrabold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-white via-yellow-200 to-cyan-200 drop-shadow-sm leading-tight">
+            <h1 className="text-5xl md:text-7xl font-extrabold mb-6 text-transparent bg-clip-text bg-linear-to-r from-white via-yellow-200 to-cyan-200 drop-shadow-sm leading-tight">
               Solar Power
               <br />
               Super Sale
@@ -237,7 +245,7 @@ const SalesPage = () => {
                   .getElementById("sales-cards-section")
                   ?.scrollIntoView({ behavior: "smooth" })
               }
-              className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-10 py-4 rounded-full font-bold text-lg hover:from-cyan-400 hover:to-blue-500 transition-all shadow-md hover:shadow-lg flex items-center gap-3 group transform hover:-translate-y-1"
+              className="bg-linear-to-r from-cyan-500 to-blue-600 text-white px-10 py-4 rounded-full font-bold text-lg hover:from-cyan-400 hover:to-blue-500 transition-all shadow-md hover:shadow-lg flex items-center gap-3 group transform hover:-translate-y-1"
             >
               Shop The Sale
               <ArrowRight
@@ -332,7 +340,7 @@ const SalesPage = () => {
                   </div>
 
                   {/* Product Info */}
-                  <div className="p-4 flex flex-col flex-grow">
+                  <div className="p-4 flex flex-col grow">
                     <div className="flex items-center gap-1 mb-2">
                       <Star
                         className="fill-yellow-400 text-yellow-400"
@@ -350,7 +358,7 @@ const SalesPage = () => {
                       {product.title}
                     </h3>
 
-                    <p className="text-sm text-gray-600 mb-6 line-clamp-3 flex-grow">
+                    <p className="text-sm text-gray-600 mb-6 line-clamp-3 grow">
                       {product.description}
                     </p>
 
