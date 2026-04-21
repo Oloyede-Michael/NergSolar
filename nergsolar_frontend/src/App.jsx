@@ -9,12 +9,13 @@ import Navbar from "./components/Navbar";
 import LandingPage from "./components/LandingPage";
 import ProductPage from "./components/Products";
 import SalesPage from "./components/SalesPage";
+import EducationPage from "./components/EducationPage";
 
 const MainLayout = () => {
   return (
     <div className="min-h-screen flex flex-col overflow-x-hidden">
       <Navbar />
-      <div className="flex-grow overflow-x-hidden">
+      <div className="grow overflow-x-hidden">
         <Outlet />
       </div>
       <Footer />
@@ -33,6 +34,7 @@ export default function App() {
             <Route path="/" element={<LandingPage />} />
             <Route path="/products/all" element={<ProductPage />} />
             <Route path="/sale" element={<SalesPage />} />
+            <Route path="/education" element={<EducationPage />} />
           </Route>
         </Routes>
       </div>
